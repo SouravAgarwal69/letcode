@@ -1,38 +1,37 @@
 class Solution {
 public:
-    int kandaneMax(vector<int>&nums)
-    {
-        int sum=nums[0],maximum=nums[0];
+     int MinKadane(vector<int>&nums)
+     {
+        int minSum=nums[0],curr=nums[0];
         for(int i=1;i<nums.size();i++)
         {
-            sum=max(sum+nums[i],nums[i]);
-            maximum=max(maximum,sum);
+               curr=min(curr+nums[i],nums[i]);
+               minSum=min(minSum,curr);
         }
-        return maximum;
-    }
-    int kandaneMin(vector<int>&nums)
-    {
-        int sum=nums[0],minimum=nums[0];
+          return minSum;
+     }
+     int MaxKadane(vector<int>&nums)
+     {
+        int maxSum=nums[0],curr=nums[0];
         for(int i=1;i<nums.size();i++)
         {
-            sum=min(sum+nums[i],nums[i]);
-            minimum=min(minimum,sum);
+               curr=max(curr+nums[i],nums[i]);
+               maxSum=max(maxSum,curr);
         }
-        return minimum;
-    }
+          return maxSum;
+     }
     int maxSubarraySumCircular(vector<int>& nums) {
         int Total=0;
         for(int i=0;i<nums.size();i++)
         {
             Total+=nums[i];
         }
-        int maxSum=kandaneMax(nums);
-        int minSum=kandaneMin(nums);
-        int CircularSum=Total-minSum;
-        if(CircularSum>0)
+        int maxNormal=MaxKadane(nums);
+        int Circular=Total-MinKadane(nums);
+        if(maxNormal>0)
         {
-            return max(CircularSum,maxSum);
+        return max(maxNormal,Circular);
         }
-        return maxSum;
+        return maxNormal;
     }
 };
